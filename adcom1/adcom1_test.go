@@ -2,7 +2,7 @@ package adcom1_test
 
 import (
 	"encoding/json"
-	"io/ioutil"
+	"os"
 	"path/filepath"
 
 	. "github.com/onsi/ginkgo/extensions/table"
@@ -14,7 +14,7 @@ import (
 var _ = DescribeTable(
 	"Marshaling",
 	func(obj interface{}, file string) {
-		golden, err := ioutil.ReadFile(filepath.Join("testdata", file))
+		golden, err := os.ReadFile(filepath.Join("testdata", file))
 		Expect(err).NotTo(HaveOccurred())
 
 		Expect(json.Unmarshal(golden, obj)).To(Succeed())

@@ -2,7 +2,7 @@ package openrtb2_test
 
 import (
 	"encoding/json"
-	"io/ioutil"
+	"os"
 	"path/filepath"
 
 	. "github.com/prebid/openrtb/v20/openrtb2"
@@ -17,7 +17,7 @@ var _ = Describe("BidResponse", func() {
 		"Marshaling",
 
 		func(filename string, subject interface{}) {
-			expected, err := ioutil.ReadFile(filepath.Join("testdata", filename))
+			expected, err := os.ReadFile(filepath.Join("testdata", filename))
 			Expect(err).NotTo(HaveOccurred())
 
 			Expect(json.Unmarshal(expected, subject)).To(Succeed())
