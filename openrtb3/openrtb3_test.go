@@ -2,7 +2,7 @@ package openrtb3_test
 
 import (
 	"encoding/json"
-	"io/ioutil"
+	"os"
 	"path/filepath"
 
 	. "github.com/prebid/openrtb/v20/openrtb3"
@@ -14,7 +14,7 @@ import (
 var _ = DescribeTable(
 	"Marshaling",
 	func(file string) {
-		golden, err := ioutil.ReadFile(filepath.Join("testdata", file))
+		golden, err := os.ReadFile(filepath.Join("testdata", file))
 		Expect(err).NotTo(HaveOccurred())
 
 		v := new(Body)
